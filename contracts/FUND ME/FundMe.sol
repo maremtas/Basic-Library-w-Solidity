@@ -1,0 +1,59 @@
+// Get funds from users
+// withdraw funds
+// Set a minimum funding value in USD
+// SPDX-License-Identifier: MIT
+
+pragma solidity ^0.8.18;
+
+import {PriceConverter} from "./PriceConverte.sol";
+contract FundMe{
+    using PriceConverter for uint256;
+
+    uint256 public minimumUsd = 5e18;
+
+    address[] public funders;
+    mapping(address Funder => uint256 amountFunded) public addressToAmountFunded;
+    function fund() public payable{
+        //Allow users to send $
+        // Have a minimum $ sent
+        // 1. How do we send Eth to this contract?
+             
+        require (msg.value.getConversionRate() >= minimumUsd, "didn't send enough ETH");
+        funders.push(msg.sender);
+        addressToAmountFunded[msg.sender] = addressToAmountFunded[msg.sender] + msg.value;
+    }
+    function withdraw() public {
+        // for loop
+        // [1, 2, 3, 4] elements
+        // 0, 1, 2, 3 indexes
+
+        for(/*starting, ending index, step amount*/ uint256 funderIndex = 0; funderIndex < funders.length; funderIndex++ /* funderIndex = funderIndex +1 */){
+            address funder = funders[funderIndex];
+            addressToAmountFunded[funder] = 0;
+        }
+        // reset the array
+        funders = new address[](0);
+
+        // actually withdraw the funds
+       
+        
+       
+
+        // msg.sender = address
+        // payable(msg.sender) = payable address
+
+        // transfer
+        /* payable(msg.sender).transfer(address(this).balance); */
+        
+        // send
+        /* bool sendSuccess = payable(msg.sender).send(address(this).balance);
+        require(sendSuccess, "Send failed."); */
+
+        //call
+        (bool callSuccess,) = payable(msg.sender).call{value: address(this).balance}("");
+        require(callSuccess, "Call failed.");
+
+
+
+    }
+}
